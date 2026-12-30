@@ -4,7 +4,7 @@ Atlas is a privacy-first personal hybrid cloud built as a production-style infra
 
 The project is also a Solutions Architect portfolio: every deployed capability is expected to have requirements, architecture decisions, cost evidence, security controls, operational procedures and measured results.
 
-> **Current status:** Phase 0 — repository and toolchain bootstrap. The architecture below is the target design. No production resources have been created or imported through Terraform yet. Evidence is added only after it is observed.
+> **Current status:** Phase 0 complete; Phase 1 discovery in progress. The architecture below is the target design. No production resources have been created or imported through Terraform yet. Evidence is added only after it is observed.
 
 ## Architecture at a glance
 
@@ -104,14 +104,26 @@ No AWS credentials are required for offline validation.
 
 | Phase | Outcome | Status |
 |---|---|---|
-| P0 | Export source architecture, bootstrap repositories, install Terraform/AWS tooling/MCP servers | In progress |
-| P1 | AWS read-only inventory, current-state diagrams, initial ADRs, cost guardrails | Planned |
+| P0 | Export source architecture, bootstrap repositories, install Terraform/AWS tooling/MCP servers | Complete |
+| P1 | AWS read-only inventory, current-state diagrams, initial ADRs, cost guardrails | In progress — inventory and ADRs complete; cost guardrails and network discovery pending |
 | P2 | Terraform remote state, IAM/SSO access model and adoption of existing website resources | Planned |
 | P3 | Fedora Server + rootless Podman foundation on the Acer | Planned |
 | P4 | Pangolin, Headscale, Newt and private access MVP | Planned |
 | P5 | Identity, Vaultwarden, backups, monitoring and first restore drill | Planned |
 | P6 | Personal-cloud service waves with capacity and rollback gates | Planned |
 | P7 | Portfolio case study, benchmarks, cost actuals and walkthrough | Planned |
+
+## Toolchain
+
+| Tool | Installed state |
+|---|---|
+| Terraform | 1.17.3 |
+| AWS CLI | 2.44.10 |
+| Ansible | ansible-core 2.21.7 with Ansible community 14.7.0 |
+| AWS MCP | Official managed AWS MCP Server via `mcp-proxy-for-aws-cli` 2.0.3 |
+| Terraform MCP | HashiCorp `terraform-mcp-server` 1.4.1 in rootless Podman |
+
+See the [sanitized AWS current-state inventory](./docs/aws/current-state.md) for the first discovery results.
 
 ## Public and private boundary
 
